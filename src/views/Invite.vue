@@ -1,7 +1,14 @@
 <template>
   <main class="invite-page">
     <div class="container">
-      <div class="card invite-card">
+      <div v-if="isPhone" class="card invite-card">
+        <div class="brand-square">A</div>
+        <h1 class="h-display">{{ $t("invite.title") }}</h1>
+        <p>{{ $t("invite.text") }}</p>
+        <a class="btn btn-primary" :href="appUrl">{{ $t("invite.openApp") }}</a>
+        <a :href="webUrl">{{ $t("invite.useBrowser") }}</a>
+      </div>
+      <div v-else class="card invite-card">
         <div class="brand-square">A</div>
         <h1 class="h-display">Redirecionando…</h1>
         <p>Te levando para o Discord para adicionar o Asura.</p>
@@ -11,26 +18,23 @@
 </template>
 
 <script>
-import { inviteSource } from "../analytics/invite";
+import {
+  discordAppUrl,
+  discordAutoAppUrl,
+  discordWebUrl,
+  inAppBrowser,
+  isPhone,
+} from "../analytics/invite";
 
 export default {
   name: "Invite",
+  data() {
+    return { isPhone, appUrl: discordAppUrl, webUrl: discordWebUrl };
+  },
   mounted() {
-    const params = new URLSearchParams({
-      client_id: "470684281102925844",
-      scope: "applications.commands bot",
-      permissions: "8",
-      response_type: "code",
-      redirect_uri:
-        process.env.VUE_APP_DISCORD_REDIRECT_URI ||
-        "https://asurabot.com.br/thank-you",
-      // Discord sends it back to /thank-you, so the add knows its source in any browser.
-      state: inviteSource,
-    });
-
-    window.location.replace(
-      `https://discord.com/oauth2/authorize?${params.toString()}`,
-    );
+    if (!isPhone) window.location.replace(discordWebUrl);
+    // The buttons stay on screen in case the phone refuses to open the app without a tap.
+    else if (!inAppBrowser) window.location.href = discordAutoAppUrl;
   },
 };
 </script>

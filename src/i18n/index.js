@@ -126,6 +126,12 @@ const messages = {
         },
       },
     },
+    invite: {
+      title: "Adicionar o Asura",
+      text: "No app do Discord você já está logado. É só escolher o servidor.",
+      openApp: "Abrir no app do Discord",
+      useBrowser: "Continuar no navegador",
+    },
     leaveApp: {
       title: "O Discord não abriu?",
       text:
@@ -541,6 +547,12 @@ const messages = {
             'You can manipulate images, putting them in a trash can, or even in the "die plague".',
         },
       },
+    },
+    invite: {
+      title: "Add Asura",
+      text: "You're already logged in on the Discord app. Just pick your server.",
+      openApp: "Open in the Discord app",
+      useBrowser: "Continue in the browser",
     },
     leaveApp: {
       title: "Discord didn't open?",

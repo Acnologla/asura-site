@@ -44,24 +44,52 @@ const instagram = /Instagram/i.test(userAgent);
 const facebook = /FBAN|FBAV|FB_IAB|\bFacebook\b/i.test(userAgent);
 const tiktok = /musical_ly|Bytedance|TikTok/i.test(userAgent);
 const iPhone = /iPhone|iPad|iPod/i.test(userAgent);
+const android = /Android/i.test(userAgent);
+export const isPhone = iPhone || android;
+export const inAppBrowser = instagram || facebook || tiktok;
+
+const invitePath = `/oauth2/authorize?${new URLSearchParams({
+  client_id: "470684281102925844",
+  scope: "applications.commands bot",
+  permissions: "8",
+  response_type: "code",
+  redirect_uri:
+    process.env.VUE_APP_DISCORD_REDIRECT_URI ||
+    "https://asurabot.com.br/thank-you",
+  // Discord sends it back to /thank-you, so the add knows its source in any browser.
+  state: inviteSource,
+}).toString()}`;
+export const discordWebUrl = `https://discord.com${invitePath}`;
+
+// The https link stays in the browser, where most people are not logged in to Discord.
+// These open its app instead. Discord does not document them.
+// For a tap: Android goes to the website when the app is missing.
+export const discordAppUrl = android
+  ? `intent://-${invitePath}#Intent;scheme=discord;package=com.discord;S.browser_fallback_url=${encodeURIComponent(discordWebUrl)};end`
+  : `discord://-${invitePath}`;
+// Without a tap: Chrome may refuse it, and must then stay on the page instead of going to the website.
+export const discordAutoAppUrl = android
+  ? `intent://-${invitePath}#Intent;scheme=discord;end`
+  : discordAppUrl;
 
 // The browsers inside these apps have no Discord login, so Discord links have to leave them.
 // None of these links is officially supported by the apps. Returns false in any other browser.
 function openOutsideApp(url) {
-  if (!instagram && !facebook && !tiktok) return false;
+  if (!inAppBrowser) return false;
 
-  if (/Android/i.test(userAgent)) {
+  if (instagram) {
+    // Instagram's own link, on Android too: it ignored intent:// on a real Android phone.
+    window.location.href = `instagram://extbrowser/?url=${encodeURIComponent(url)}`;
+    return true;
+  }
+  if (android) {
     // No package: Android opens the default browser, and it works without Chrome installed.
     window.location.href = `intent://${url.replace(/^https?:\/\//, "")}#Intent;scheme=https;end`;
     return true;
   }
   if (iPhone) {
-    if (instagram) {
-      window.location.href = `instagram://extbrowser/?url=${encodeURIComponent(url)}`;
-    } else {
-      // Facebook only accepts this one through window.open.
-      window.open(url.replace(/^https?/, "x-safari-https"), "_blank");
-    }
+    // Facebook only accepts this one through window.open.
+    window.open(url.replace(/^https?/, "x-safari-https"), "_blank");
     return true;
   }
   return false;
@@ -87,7 +115,10 @@ export function leaveApp(url) {
 
 export function openInvite() {
   const url = inviteUrl();
-  if (!leaveApp(url)) window.open(url, "_blank");
+  if (leaveApp(url)) return;
+  // Chrome only opens an app from the tap itself, so do it here and not on /invite.
+  if (android) window.location.href = discordAppUrl;
+  else window.open(url, "_blank");
 }
 
 // Covers every support server link on the site. Normal browsers just follow the link.
