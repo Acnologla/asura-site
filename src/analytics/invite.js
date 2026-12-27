@@ -63,13 +63,14 @@ export const discordWebUrl = `https://discord.com${invitePath}`;
 
 // The https link stays in the browser, where most people are not logged in to Discord.
 // These open its app instead. Discord does not document them.
+// On Android the host has to be "action": it is the only one Discord's app accepts for this path.
 // For a tap: Android goes to the website when the app is missing.
 export const discordAppUrl = android
-  ? `intent://-${invitePath}#Intent;scheme=discord;package=com.discord;S.browser_fallback_url=${encodeURIComponent(discordWebUrl)};end`
+  ? `intent://action${invitePath}#Intent;scheme=discord;package=com.discord;S.browser_fallback_url=${encodeURIComponent(discordWebUrl)};end`
   : `discord://-${invitePath}`;
 // Without a tap: Chrome may refuse it, and must then stay on the page instead of going to the website.
 export const discordAutoAppUrl = android
-  ? `intent://-${invitePath}#Intent;scheme=discord;end`
+  ? `intent://action${invitePath}#Intent;scheme=discord;end`
   : discordAppUrl;
 
 // The browsers inside these apps have no Discord login, so Discord links have to leave them.
