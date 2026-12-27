@@ -126,6 +126,17 @@ const messages = {
         },
       },
     },
+    leaveApp: {
+      title: "O Discord não abriu?",
+      text:
+        "Toque em ••• na tela, escolha “Abrir no navegador” e depois toque no botão de novo.",
+      retry: "Tentar de novo",
+      copyHint: "Ou copie o link e cole no seu navegador:",
+      copy: "Copiar",
+      copied: "Copiado!",
+      continueHere: "Continuar por aqui",
+      close: "Fechar",
+    },
     footer: {
       description:
         "Batalhe com outros galos, veja avatares antigos, jogue uno e muito mais",
@@ -530,6 +541,17 @@ const messages = {
             'You can manipulate images, putting them in a trash can, or even in the "die plague".',
         },
       },
+    },
+    leaveApp: {
+      title: "Discord didn't open?",
+      text:
+        "Tap ••• on the screen, choose “Open in browser”, then tap the button again.",
+      retry: "Try again",
+      copyHint: "Or copy the link and paste it into your browser:",
+      copy: "Copy",
+      copied: "Copied!",
+      continueHere: "Continue here",
+      close: "Close",
     },
     footer: {
       description:

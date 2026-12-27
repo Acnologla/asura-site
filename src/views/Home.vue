@@ -326,6 +326,7 @@
 import axios from "axios";
 import posthog from "posthog-js";
 import { trackMetaEvent } from "../analytics/metaPixel";
+import { openInvite, visitSource } from "../analytics/invite";
 import DiscordIcon from "../components/icons/DiscordIcon.vue";
 import ArrowIcon from "../components/icons/ArrowIcon.vue";
 import HeroVisual from "../components/home/HeroVisual.vue";
@@ -635,9 +636,8 @@ export default {
           currency: "BRL",
         });
       }
-      posthog.capture("bot_invite_clicked", { location });
-      const route = this.$router.resolve({ name: "Invite" });
-      window.open(route.href, "_blank");
+      posthog.capture("bot_invite_clicked", { location, source: visitSource });
+      openInvite();
     },
     trackDiscordJoin(location) {
       posthog.capture("discord_join_clicked", { location });

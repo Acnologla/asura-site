@@ -6,6 +6,7 @@ import router from "./router";
 import i18n from "./i18n";
 import posthog from "posthog-js";
 import { initializeMetaPixel, trackMetaEvent } from "./analytics/metaPixel";
+import { handleSupportLinks } from "./analytics/invite";
 import { applyRouteMeta } from "./seo";
 
 import {
@@ -78,6 +79,7 @@ posthog.init("phc_xE7gJ4Yds7ZLGBtxNkthEzK4S23a6fCNGm5fK95wtZnE", {
 });
 
 initializeMetaPixel();
+handleSupportLinks();
 
 router.afterEach((to) => {
   applyRouteMeta(to);

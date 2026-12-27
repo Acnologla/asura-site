@@ -5,12 +5,14 @@
       <router-view />
     </main>
     <Footer />
+    <LeaveAppHelp />
   </div>
 </template>
 
 <script>
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import LeaveAppHelp from "./components/LeaveAppHelp";
 import { markAppRendered } from "./seo/render";
 
 if (typeof window !== "undefined" && window.gtag) {
@@ -22,7 +24,7 @@ if (typeof window !== "undefined" && window.gtag) {
 }
 
 export default {
-  components: { Nav, Footer },
+  components: { Nav, Footer, LeaveAppHelp },
   mounted() {
     this.markStaticRouteRendered();
   },

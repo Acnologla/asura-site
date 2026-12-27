@@ -94,6 +94,7 @@
 import posthog from "posthog-js";
 import { GetClasses, GetSprites } from "../trade/info";
 import { trackMetaEvent } from "../analytics/metaPixel";
+import { openInvite, visitSource } from "../analytics/invite";
 import DiscordIcon from "../components/icons/DiscordIcon.vue";
 import ArrowIcon from "../components/icons/ArrowIcon.vue";
 
@@ -148,8 +149,8 @@ export default {
     },
     invite(location) {
       if (typeof window !== "undefined" && window.gtag) window.gtag("event", "conversion", { send_to: "AW-11526751589/-iaDCOaJj_4ZEOWKsfgq", value: 10.0, currency: "BRL" });
-      posthog.capture("bot_invite_clicked", { location });
-      window.open(this.$router.resolve({ name: "Invite" }).href, "_blank");
+      posthog.capture("bot_invite_clicked", { location, source: visitSource });
+      openInvite();
     },
     trackDiscordJoin(location) {
       posthog.capture("discord_join_clicked", { location });

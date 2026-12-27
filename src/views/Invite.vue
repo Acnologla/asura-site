@@ -11,6 +11,8 @@
 </template>
 
 <script>
+import { inviteSource } from "../analytics/invite";
+
 export default {
   name: "Invite",
   mounted() {
@@ -22,6 +24,8 @@ export default {
       redirect_uri:
         process.env.VUE_APP_DISCORD_REDIRECT_URI ||
         "https://asurabot.com.br/thank-you",
+      // Discord sends it back to /thank-you, so the add knows its source in any browser.
+      state: inviteSource,
     });
 
     window.location.replace(

@@ -148,6 +148,7 @@
 import posthog from "posthog-js";
 import DiscordIcon from "./icons/DiscordIcon.vue";
 import { trackMetaEvent } from "../analytics/metaPixel";
+import { openInvite, visitSource } from "../analytics/invite";
 
 export default {
   name: "Nav",
@@ -193,7 +194,8 @@ export default {
       this.scrolled = window.scrollY > 8;
     };
     this.onResize = () => {
-      this.isMobile = window.innerWidth < 1024;
+      // Not innerWidth: the desktop menu overflows a phone screen, which makes innerWidth grow past 1024.
+      this.isMobile = window.matchMedia("(max-width: 1023px)").matches;
     };
     this.onResize();
     window.addEventListener("scroll", this.onScroll, { passive: true });
@@ -220,9 +222,8 @@ export default {
           currency: "BRL",
         });
       }
-      posthog.capture("bot_invite_clicked", { location });
-      const route = this.$router.resolve({ name: "Invite" });
-      window.open(route.href, "_blank");
+      posthog.capture("bot_invite_clicked", { location, source: visitSource });
+      openInvite();
     },
     trackDiscordJoin(location) {
       posthog.capture("discord_join_clicked", { location });

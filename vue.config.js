@@ -58,6 +58,16 @@ module.exports = {
         new PrerenderSPAPlugin({
           staticDir: path.join(__dirname, "dist"),
           routes: [...staticRoutes, ...roosterRoutes],
+          // PostHog, Meta and Google Ads add scripts while the page is being rendered. Saved in the
+          // HTML, PostHog's block the first paint and Google's repeats a conversion from the build.
+          // Drop them: the tracking code adds its own again in the visitor's browser.
+          postProcess: (route) => {
+            route.html = route.html.replace(
+              /<script\b[^>]*\bsrc="https:\/\/(us-assets\.i\.posthog\.com|connect\.facebook\.net|googleads\.g\.doubleclick\.net)\/[^>]*><\/script>/g,
+              "",
+            );
+            return route;
+          },
           renderer: new Renderer({
             headless: true,
             renderAfterDocumentEvent: "app-rendered",

@@ -44,7 +44,10 @@ export default {
       // Track the conversion even when session storage is unavailable.
     }
 
-    posthog.capture("bot_added", { guild_id: this.$route.query.guild_id });
+    posthog.capture("bot_added", {
+      guild_id: this.$route.query.guild_id,
+      source: this.$route.query.state,
+    });
     trackMetaEvent("CompleteRegistration");
   },
 };
